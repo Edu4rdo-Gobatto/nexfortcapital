@@ -15,7 +15,7 @@ export function Header() {
       </a>
       <div className="mx-auto flex h-18 w-full max-w-(--page-max) items-center justify-between">
         <a href="#topo" className="focus-ring -m-2 p-2" aria-label={`${company.name}, início`}>
-          <Wordmark className="h-3 w-auto text-ink sm:h-3.5" />
+          <Wordmark className="h-3 w-auto sm:h-3.5" />
         </a>
         <nav aria-label="Seções" className="hidden lg:block">
           <ul className="flex gap-x-7 text-sm">

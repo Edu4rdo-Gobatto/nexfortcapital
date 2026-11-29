@@ -13,9 +13,11 @@
   /* fundo. Neutro tingido ANÁLOGO ao marinho (matiz a ~27° dele, croma ~0,005): conversa com o índigo, sem o
      clínico do cinza puro. O porcelana antigo (#f3f1ec) era tingido para o lado do destaque, a ~178° do marinho. */
   --color-paper: #f6f5f9; /* oklch(0.972 0.005 297.7) */
-  --color-paper-deep: #ebe9f2; /* oklch(0.938 0.012 296.3): só o bloco do método, onde a Torre se desmonta */
+  --color-paper-deep: #ebe9f2; /* oklch(0.938 0.012 296.3): bloco de programas, separando o diagnóstico escuro dos sócios */
   /* marinho do logo, medido. A Torre, os títulos, o diagnóstico e o fecho (contato e rodapé). */
   --color-navy: #0c035b; /* oklch(0.224 0.140 270.9) */
+  /* azul intermediário (mais claro que o marinho da Torre e do diagnóstico): cria contraste real atrás da Torre no Hero e no Método */
+  --color-navy-mid: #2d3880;
   /* destaque: o complementar da marca. O âmbar do logo está a 165° do marinho. Só no botão e no filete de
      progresso, e como rótulo sobre o marinho. NUNCA como texto sobre fundo claro (1,7:1); texto marinho sobre ele
      tem 9,5:1. */
@@ -72,10 +74,15 @@
   }
 
   /* toque: sem o atraso do toque duplo e com um realce intencional (a tinta do marinho, translúcida) */
-  a,
-  button {
+  a[href],
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
     touch-action: manipulation;
     -webkit-tap-highlight-color: rgb(12 3 91 / 0.12);
+  }
+  button:disabled {
+    cursor: not-allowed;
   }
 
   :focus-visible {
@@ -124,6 +131,19 @@
   .on-navy .text-link {
     color: var(--color-paper);
     text-decoration-color: rgb(246 245 249 / 0.35);
+  }
+  .on-navy .hero-index {
+    color: rgb(246 245 249 / 0.78);
+    border-top-color: rgb(251 174 20 / 0.45);
+  }
+  .on-navy .list-rule {
+    border-top-color: var(--color-amber);
+  }
+  .on-navy .torre-labels__name {
+    color: var(--color-paper);
+  }
+  .on-navy .torre-labels__name small {
+    color: rgb(246 245 249 / 0.72);
   }
 
   /* navegação do cabeçalho e índice do hero: links discretos, cor mais forte só no hover */
@@ -224,6 +244,10 @@
     .nav-link:hover,
     .hero-index:hover {
       color: var(--color-navy);
+    }
+    .on-navy .hero-index:hover {
+      color: var(--color-paper);
+      border-top-color: var(--color-amber);
     }
     .hero-index:hover {
       border-top-color: var(--color-navy);
@@ -430,20 +454,34 @@
   }
 
   /* ---------------------------------------------------------------- cabeçalho fixo
-     Transparente no topo; com fundo e um fio embaixo depois de rolar (HeaderShell marca data-scrolled). O filete
-     de progresso só muda de escala. */
+     Transparente no topo (sobre o Hero escuro: texto claro); com fundo claro e um fio embaixo depois de rolar
+     (HeaderShell marca data-scrolled). O filete de progresso só muda de escala. */
   .site-header {
     position: fixed;
     inset-inline: 0;
     top: 0;
     z-index: 20;
     padding-inline: var(--gutter);
+    color: var(--color-paper);
     transition:
       background-color 300ms ease,
+      color 300ms ease,
       box-shadow 300ms ease;
+  }
+  .site-header:not([data-scrolled]) .nav-link {
+    color: rgb(246 245 249 / 0.78);
+  }
+  .site-header:not([data-scrolled]) .focus-ring:focus-visible {
+    outline-color: var(--color-amber);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .site-header:not([data-scrolled]) .nav-link:hover {
+      color: var(--color-paper);
+    }
   }
   .site-header[data-scrolled] {
     background-color: var(--color-paper);
+    color: var(--color-ink);
     box-shadow: 0 1px 0 var(--color-line);
   }
   .site-header__progress {

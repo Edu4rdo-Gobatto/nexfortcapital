@@ -49,7 +49,7 @@ function studioScene() {
   };
   light(plane, 2.6, [3, 3.5, 6], [7, 5, 1]); // softbox principal
   light(plane, 4.2, [-5, 1, 1.5], [0.7, 9, 1]); // filete de recorte à esquerda: mais largo e mais brando, para não riscar o desenho
-  light(plane, 1.6, [5.5, 0, -2], [1.6, 7, 1]); // contraluz
+  light(plane, 2.4, [5.5, 0, -2], [1.6, 7, 1]); // contraluz: recorta a silhueta laqueada também sobre fundos escuros
   light(disc, 2.2, [0, 8, 0], [4, 4, 1]); // teto
   light(plane, 0.8, [0, -6, 0], [14, 14, 1], "#f6f5f9"); // chão: o fundo da página (--color-paper)
   const dispose = () => {

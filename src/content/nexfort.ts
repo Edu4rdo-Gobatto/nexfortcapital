@@ -55,15 +55,15 @@ export const nav = [
 
 /** Hero. Slogan e frentes: perfis públicos. Texto de apoio: rascunho da IA. */
 export const hero = {
-  eyebrow: "Consultoria financeira em Sinop, MT",
+  eyebrow: "Consultoria financeira · Sinop, MT",
   titleLines: ["Organize,", "multiplique e", "tenha liberdade."],
-  lead: "Colocamos em ordem as finanças da sua empresa e da sua casa, e ligamos os investimentos ao que você quer conquistar.",
+  lead: "Estruturamos o caixa da sua empresa, organizamos as finanças da sua casa e alinhamos seus investimentos ao que você quer construir.",
   cta: {
-    label: "Agendar uma conversa",
+    label: "Agendar conversa inicial",
     message: "Olá! Vim pelo site da Nexfort Capital e gostaria de agendar uma conversa.",
   },
   /** segundo caminho: quem ainda não quer conversar descobre a etapa em que está */
-  secondary: { label: "Descobrir a minha etapa em 1 minuto", href: "#diagnostico" },
+  secondary: { label: "Fazer diagnóstico de 1 minuto", href: "#diagnostico" },
   /** as três frentes, como índice no pé da primeira tela */
   index: ["empresa", "pessoal", "investimentos"] as readonly AreaKey[],
 } as const;
@@ -133,7 +133,7 @@ export const blocks: readonly Block[] = [
       { title: "Planejamento e indicadores de gestão", text: "Metas claras e poucos números para acompanhar todo mês." },
     ],
     cta: {
-      label: "Conversar sobre a minha empresa",
+      label: "Solicitar diagnóstico empresarial",
       message: "Olá! Vim pelo site e quero conversar sobre as finanças da minha empresa.",
     },
     torre: { side: "left", face: "verso" },
@@ -151,7 +151,7 @@ export const blocks: readonly Block[] = [
       { title: "Reserva de emergência e metas de vida", text: "Proteção para imprevistos e um caminho para cada objetivo." },
     ],
     cta: {
-      label: "Conversar sobre as minhas finanças",
+      label: "Organizar minhas finanças pessoais",
       message: "Olá! Vim pelo site e quero conversar sobre as minhas finanças pessoais.",
     },
     torre: { side: "right", face: "frente" },
@@ -172,7 +172,7 @@ export const blocks: readonly Block[] = [
     ],
     note: "Todo investimento envolve risco. Não prometemos rentabilidade.",
     cta: {
-      label: "Conversar sobre investimentos",
+      label: "Estruturar minha estratégia",
       message: "Olá! Vim pelo site e quero conversar sobre investimentos.",
     },
     torre: { side: "left", face: "verso" },
@@ -237,7 +237,7 @@ export const blocks: readonly Block[] = [
       },
     ],
     cta: {
-      label: "Quero saber dos programas",
+      label: "Conhecer os programas",
       message: "Olá! Vim pelo site e quero saber mais sobre os programas da Nexfort.",
     },
     torre: { side: "left", face: "verso" },
@@ -432,7 +432,7 @@ export const signature = {
   title: "Comece por uma conversa.",
   text: "Conte onde você está hoje. A partir daí, desenhamos juntos o próximo passo.",
   cta: {
-    label: "Agendar uma conversa", // a mesma ação do cabeçalho e do hero, com as mesmas palavras
+    label: "Agendar conversa inicial", // a mesma ação do cabeçalho e do hero, com as mesmas palavras
     message: "Olá! Vim pelo site da Nexfort Capital e gostaria de agendar uma conversa.",
   },
   map: "Ver no mapa",

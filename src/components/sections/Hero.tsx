@@ -16,7 +16,11 @@ const order = (i: number) => ({ "--i": i }) as CSSProperties;
 export function Hero() {
   const lines = hero.titleLines;
   return (
-    <section data-torre-section="" id="topo" className="relative flex min-h-svh items-center px-(--gutter) pt-24 pb-16 lg:py-24">
+    <section
+      data-torre-section=""
+      id="topo"
+      className="on-navy relative flex min-h-svh items-center bg-navy-mid px-(--gutter) pt-24 pb-16 text-paper lg:py-24"
+    >
       <div className="mx-auto grid w-full max-w-(--page-max) grid-cols-1 items-center gap-y-6 lg:grid-cols-12 lg:gap-x-8">
         {/* no celular a Torre é mais baixa (31svh): os dois caminhos cabem na primeira tela */}
         <TorreAnchor id="hero" face="frente" facing="esquerda" className="h-[31svh] lg:order-2 lg:col-span-5 lg:col-start-8 lg:h-[78svh]" />
@@ -33,7 +37,7 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="hero-fade mt-6 max-w-[40ch] text-lg leading-relaxed text-ink-soft lg:mt-8" style={order(lines.length + 1)}>
+          <p className="hero-fade mt-6 max-w-[40ch] text-lg leading-relaxed text-paper/80 lg:mt-8" style={order(lines.length + 1)}>
             {hero.lead}
           </p>
           <div className="hero-fade mt-8 flex flex-col gap-x-8 gap-y-5 sm:flex-row sm:items-center lg:mt-10" style={order(lines.length + 2)}>

@@ -9,8 +9,8 @@ import { TorreAnchor } from "./TorreAnchor";
 /** Lista de itens, etapas, programas ou sócios: um filete marinho no topo e linhas finas entre as linhas. */
 const LIST = "list-rule mt-9";
 
-/** Corpo do bloco: o que muda de um bloco para outro vem dos dados (`kind`), não de um componente por seção. */
-function Body({ block }: { block: Block }) {
+/** Corpo do bloco 7/5: o que muda de um bloco para outro vem dos dados (`kind`). */
+function Body({ block }: { block: Extract<Block, { kind: "items" | "steps" }> }) {
   switch (block.kind) {
     case "items":
       return (
@@ -36,53 +36,24 @@ function Body({ block }: { block: Block }) {
         </>
       );
     case "steps":
-      // etapas numeradas: aqui a numeração é informação, o conteúdo é uma sequência (e a ordem das partes da Torre)
+      // etapas numeradas sobre o azul intermediário: a numeração é informação, na ordem das partes da Torre
       return (
         <ol className={cn(LIST, "mt-7")}>
           {block.steps.map((step, i) => (
-            <li key={step.verb} data-reveal-item="" className="grid grid-cols-[2.75rem_1fr] gap-x-4 border-b border-line py-3">
-              <span aria-hidden="true" className="display text-[2.25rem] tabular-nums leading-none">
+            <li key={step.verb} data-reveal-item="" className="grid grid-cols-[2.75rem_1fr] gap-x-4 border-b border-paper/20 py-4">
+              <span aria-hidden="true" className="display text-[2.25rem] tabular-nums leading-none text-amber">
                 {i + 1}
               </span>
               <div>
                 <h3 className="display text-[1.5rem]">{step.verb}</h3>
-                <p className="mt-1 text-sm font-medium text-ink-soft">
+                <p className="mt-1 text-sm font-medium text-amber">
                   {step.partName}: {step.label.toLowerCase()}
                 </p>
-                <p className="mt-2 text-ink-soft">{step.text}</p>
+                <p className="mt-2 text-paper/80">{step.text}</p>
               </div>
             </li>
           ))}
         </ol>
-      );
-    case "programs":
-      return (
-        <ul className={LIST}>
-          {block.programs.map((program) => (
-            <li key={program.name} data-reveal-item="" className="border-b border-line py-5">
-              <h3 className="display text-[1.625rem]">{program.name}</h3>
-              <p className="mt-1 text-sm font-medium text-ink-soft">{program.mode}</p>
-              <p className="mt-3 text-ink-soft">{program.text}</p>
-              <p className="mt-2 text-[0.9375rem] font-medium">{program.audience}</p>
-            </li>
-          ))}
-        </ul>
-      );
-    case "partners":
-      // sem foto ainda: o nome na serifa dos títulos e o Instagram; cargo e biografia entram quando existirem
-      return (
-        <ul className={LIST}>
-          {block.partners.map((partner) => (
-            <li key={partner.name} data-reveal-item="" className="border-b border-line py-5">
-              <p className="display text-[1.75rem] leading-tight">{partner.name}</p>
-              {partner.role ? <p className="mt-1 text-sm font-medium text-ink-soft">{partner.role}</p> : null}
-              {partner.bio ? <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">{partner.bio}</p> : null}
-              <ExternalLink className="text-link mt-3 inline-flex text-[0.9375rem]" href={partner.instagram.url}>
-                {partner.instagram.handle}
-              </ExternalLink>
-            </li>
-          ))}
-        </ul>
       );
   }
 }
@@ -115,15 +86,100 @@ function StepLabels({ block }: { block: StepsBlock }) {
 }
 
 /**
+ * Bloco de largura total (sem a Torre): usado em Programas e Sócios para variar o ritmo da página e fazer
+ * o retorno da Torre na Assinatura ter peso real. A âncora `hidden` mantém a Torre fora de cena na coreografia.
+ */
+function FullWidthBlock({ block }: { block: Extract<Block, { kind: "programs" | "partners" }> }) {
+  const titleId = `${block.id}-titulo`;
+  const isPrograms = block.kind === "programs";
+
+  return (
+    <section
+      data-torre-section=""
+      id={block.id}
+      aria-labelledby={titleId}
+      className={cn("layer px-(--gutter) py-24 lg:py-32", isPrograms ? "bg-paper-deep" : "bg-paper")}
+    >
+      <TorreAnchor id={block.id} hidden fill={0.5} className="pointer-events-none !absolute inset-0" />
+      <div className="relative mx-auto w-full max-w-(--page-max)">
+        <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:items-end lg:gap-x-8">
+          <Reveal from="left" className="lg:col-span-7">
+            <p data-reveal-item="" className="eyebrow">
+              {block.area}
+            </p>
+            <h2 id={titleId} data-reveal-title="" className="display display-section mt-5">
+              {block.title}
+            </h2>
+          </Reveal>
+          <Reveal from="right" className="lg:col-span-5">
+            <p data-reveal-item="" className="max-w-[44ch] text-lg leading-relaxed text-ink-soft">
+              {block.text}
+            </p>
+            <ExternalLink data-reveal-item="" className="text-link mt-5 inline-flex" href={whatsappLink(block.cta.message)}>
+              {block.cta.label}
+            </ExternalLink>
+          </Reveal>
+        </div>
+
+        {block.kind === "programs" ? (
+          <Reveal from="left" className="mt-14 lg:mt-16">
+            <ul className="grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2">
+              {block.programs.map((program, i) => (
+                <li key={program.name} data-reveal-item="" className="border-t-2 border-navy pt-7">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="text-sm font-semibold text-ink-soft">{program.mode}</span>
+                    <span aria-hidden="true" className="display text-2xl tabular-nums text-navy/40">
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <h3 className="display mt-3 text-[clamp(1.75rem,2.4vw,2.25rem)]">{program.name}</h3>
+                  <p className="mt-4 max-w-[46ch] text-ink-soft">{program.text}</p>
+                  <p className="mt-4 border-t border-line pt-4 text-[0.9375rem] font-medium text-ink">{program.audience}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ) : (
+          <Reveal from="left" className="mt-14 lg:mt-16">
+            <ul className="grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2">
+              {block.partners.map((partner) => (
+                <li key={partner.name} data-reveal-item="" className="flex items-start gap-6 border-t-2 border-navy pt-7">
+                  <span
+                    aria-hidden="true"
+                    className="display flex h-14 w-14 flex-none items-center justify-center border border-navy/20 text-2xl"
+                  >
+                    {partner.name.charAt(0)}
+                  </span>
+                  <div>
+                    <h3 className="display text-[clamp(1.75rem,2.2vw,2.125rem)] leading-tight">{partner.name}</h3>
+                    {partner.role ? <p className="mt-1 text-sm font-medium text-ink-soft">{partner.role}</p> : null}
+                    {partner.bio ? <p className="mt-3 max-w-[44ch] text-[0.9375rem] leading-relaxed text-ink-soft">{partner.bio}</p> : null}
+                    <ExternalLink className="text-link mt-4 inline-flex text-[0.9375rem]" href={partner.instagram.url}>
+                      {partner.instagram.handle}
+                    </ExternalLink>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/**
  * Bloco imagem/texto: a imagem (a Torre) de um lado (7 colunas, muito ar), o texto do outro (5 colunas, linha
- * curta). Sem moldura de card e sem nada colorido atrás da Torre: ela é a única coisa colorida do bloco. No
- * celular, imagem em cima e texto embaixo. O texto e a imagem entram do lado em que estão (desktop) ou sobem
- * (celular): ver Reveal.
- *
- * O bloco do método tem o fundo um tom mais fundo (`paper-deep`), para marcar a seção em que a Torre se desmonta.
+ * curta). Programas e Sócios usam largura total (FullWidthBlock) para quebrar a repetição do molde 7/5.
+ * O bloco do método entra em marinho escuro (`on-navy bg-navy`), marcando a virada em que a Torre se desmonta.
  */
 export function SplitBlock({ block }: { block: Block }) {
+  if (block.kind === "programs" || block.kind === "partners") {
+    return <FullWidthBlock block={block} />;
+  }
+
   const imageLeft = block.torre.side === "left";
+  const isSteps = block.kind === "steps";
   const titleId = `${block.id}-titulo`;
   const imageCols = cn("lg:row-start-1 lg:col-span-7", imageLeft ? "lg:col-start-1" : "lg:col-start-6");
   // a Torre fica virada para o lado do texto, que é o oposto dela
@@ -137,10 +193,13 @@ export function SplitBlock({ block }: { block: Block }) {
       data-torre-section=""
       id={block.id}
       aria-labelledby={titleId}
-      className={cn("relative flex min-h-svh items-center px-(--gutter) py-24 lg:min-h-[120svh]", block.kind === "steps" && "bg-paper-deep")}
+      className={cn(
+        "relative flex min-h-svh items-center px-(--gutter) py-24 lg:min-h-[120svh]",
+        isSteps && "on-navy bg-navy-mid text-paper",
+      )}
     >
       <div className="mx-auto grid w-full max-w-(--page-max) grid-cols-1 items-center gap-y-10 lg:grid-cols-12 lg:gap-x-8">
-        {block.kind === "steps" ? (
+        {isSteps ? (
           // o método: a Torre se desmonta aqui. No celular a âncora é mais estreita e fica à esquerda, para os
           // nomes das etapas caberem ao lado das partes
           <TorreAnchor {...anchor} explode className={cn("h-[46svh] w-[60%] lg:h-[80svh] lg:w-auto", imageCols)}>
@@ -156,7 +215,7 @@ export function SplitBlock({ block }: { block: Block }) {
           <h2 id={titleId} data-reveal-title="" className="display display-section mt-5">
             {block.title}
           </h2>
-          <p data-reveal-item="" className="mt-6 max-w-[44ch] text-lg leading-relaxed text-ink-soft">
+          <p data-reveal-item="" className={cn("mt-6 max-w-[44ch] text-lg leading-relaxed", isSteps ? "text-paper/80" : "text-ink-soft")}>
             {block.text}
           </p>
           <Body block={block} />
