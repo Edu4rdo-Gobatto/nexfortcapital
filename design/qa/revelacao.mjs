@@ -63,6 +63,7 @@ for (const c of cases) {
         id: root.closest("section")?.id ?? "?",
         from: root.dataset.revealFrom,
         side: r.left + r.width / 2 < vw / 2 ? "esquerda" : "direita",
+        wide: r.width > vw * 0.8, // largura total (listas de Programas/Sócios): não tem lado
         revealed: root.hasAttribute("data-revealed"),
         t: cs.transform,
         o: cs.opacity,
@@ -81,7 +82,7 @@ for (const c of cases) {
     if (c.reduce) check(x === 0 && y === 0 && r.o === "0", `${label}: escondido só por opacidade (transform ${r.t}, opacity ${r.o})`);
     else if (c.width >= 1024) check(x === (r.from === "left" ? -48 : 48) && y === 0 && r.o === "0", `${label}: nasce ${x}px no lado, opacity ${r.o}`);
     else check(x === 0 && y === 24 && r.o === "0", `${label}: nasce 24px abaixo, opacity ${r.o}`);
-    if (!c.reduce && c.width >= 1024) check((r.from === "left") === (r.side === "esquerda"), `${label}: o lado da coluna é o de onde ela entra`);
+    if (!c.reduce && c.width >= 1024 && !r.wide) check((r.from === "left") === (r.side === "esquerda"), `${label}: o lado da coluna é o de onde ela entra`);
   }
   const sample = roots[0];
   check(/opacity/.test(sample.props) && (c.reduce || /transform/.test(sample.props)) && !/all|width|height|margin|top|left/.test(sample.props), `só opacity e transform animam (transition-property: ${sample.props})`);

@@ -223,6 +223,7 @@ function Rig({ rigRef, children }: { rigRef: RigRef; children: ReactNode }) {
   useFrame((state, delta) => {
     const rig = rigRef.current;
     if (!rig || !group.current) return;
+    if (typeof document !== "undefined" && document.hidden) return; // aba oculta: não desenha
     const moving = stepRig(rig, delta, DAMPING);
     applyPose(group.current, rig);
     applyShadow(shadow.current, rig);
@@ -280,6 +281,18 @@ export default function TorreScene({ rigRef }: { rigRef: RigRef }) {
     if (!rig) return;
     return attachScene(rig, { invalidate: () => invalidate(), onSlow: () => setMaxDpr(1) });
   }, [rigRef]);
+
+  // WebGL perdido (context lost): cai para o emblema 2D em vez de deixar um canvas em branco
+  useEffect(() => {
+    const canvas = document.querySelector(".torre-stage canvas");
+    if (!canvas) return;
+    const onLost = (e: Event) => {
+      e.preventDefault();
+      document.documentElement.dataset.webgl = "off";
+    };
+    canvas.addEventListener("webglcontextlost", onLost);
+    return () => canvas.removeEventListener("webglcontextlost", onLost);
+  }, [frameloop]);
 
   // o canvas já está em "demand" quando este efeito roda (os efeitos do Canvas rodam antes): primeiro
   // quadro, com os shaders prontos, e a Chegada

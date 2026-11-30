@@ -2,10 +2,12 @@ import { Wordmark } from "@/components/brand/Brand";
 import { areas, company, footer, hero, nav, whatsappLink } from "@/content/nexfort";
 import { ExternalLink } from "./ExternalLink";
 import { HeaderShell } from "./HeaderShell";
+import { MobileMenu } from "./MobileMenu";
 
 /**
  * Cabeçalho fixo: o nome, as seções (só em tela larga) e um caminho para conversar, sempre à mão. No topo da
- * página é transparente; depois de rolar ganha fundo e um filete de progresso (HeaderShell).
+ * página é transparente; depois de rolar ganha fundo e um filete de progresso (HeaderShell). No celular o
+ * CTA mora no menu (não compete com o do hero) e a barra tem 56px + safe area.
  */
 export function Header() {
   return (
@@ -13,8 +15,8 @@ export function Header() {
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
-      <div className="mx-auto flex h-18 w-full max-w-(--page-max) items-center justify-between">
-        <a href="#topo" className="focus-ring -m-2 p-2" aria-label={`${company.name}, início`}>
+      <div className="mx-auto flex h-14 w-full max-w-(--page-max) items-center justify-between lg:h-18">
+        <a href="#topo" className="focus-ring -m-2 flex min-h-11 min-w-11 items-center justify-center p-2" aria-label={`${company.name}, início`}>
           <Wordmark className="h-3 w-auto sm:h-3.5" />
         </a>
         <nav aria-label="Seções" className="hidden lg:block">
@@ -28,10 +30,11 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        {/* a mesma ação do botão do hero, com as mesmas palavras */}
-        <ExternalLink className="button button--small" href={whatsappLink(hero.cta.message)}>
+        {/* a mesma ação do botão do hero, com as mesmas palavras; no celular mora no menu */}
+        <ExternalLink className="button button--small hidden lg:inline-flex" href={whatsappLink(hero.cta.message)}>
           {hero.cta.label}
         </ExternalLink>
+        <MobileMenu />
       </div>
     </HeaderShell>
   );

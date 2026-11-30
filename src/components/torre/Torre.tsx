@@ -18,7 +18,12 @@ import { TORRE_CUTS } from "./parts";
  * desenho já tem. Fechadas, formam a Torre do logo; no bloco do método a cena as afasta (TorreScene).
  */
 
-const RADIAL_SEGMENTS = 144;
+const RADIAL_FULL = 144;
+// celular: -33% de segmentos (96); a silhueta do logo se mantém, o custo cai
+function radialSegments() {
+  if (typeof window !== "undefined" && window.matchMedia("(max-width: 47.99rem)").matches) return 96;
+  return RADIAL_FULL;
+}
 
 /** Caixa da textura frontal, em unidades com y PARA BAIXO (o mesmo sistema de MIOLO_PATH). */
 const TEX = { x0: -0.66, x1: 0.66, y0: -0.1, y1: 1.24, size: 1024 };
@@ -217,8 +222,8 @@ function merlonGeometry(a0: number, a1: number) {
 }
 
 /** Face de corte: um disco no raio do perfil, virado para cima ou para baixo, na cor do desenho. */
-function cutGeometry(radius: number, y: number, up: boolean) {
-  const geometry = new THREE.CircleGeometry(radius, RADIAL_SEGMENTS);
+function cutGeometry(radius: number, y: number, up: boolean, segments: number) {
+  const geometry = new THREE.CircleGeometry(radius, segments);
   geometry.rotateX(up ? -Math.PI / 2 : Math.PI / 2);
   geometry.translate(0, y, 0);
   flatUVs(geometry, CUT_UV);
@@ -241,15 +246,15 @@ function fuse(geometries: THREE.BufferGeometry[]) {
  * Uma parte da Torre: o trecho [from, to] do perfil, em duas metades (frente e verso, cada uma com o desenho
  * projetado do seu lado), fechado por faces de corte onde encosta nas vizinhas.
  */
-function partGeometry(from: number, to: number, cuts: { bottom: boolean; top: boolean }, extra: THREE.BufferGeometry[] = []) {
+function partGeometry(from: number, to: number, cuts: { bottom: boolean; top: boolean }, segments: number, extra: THREE.BufferGeometry[] = []) {
   const points = TORRE_PROFILE.slice(from, to + 1).map(([r, y]) => new THREE.Vector2(r, y));
-  const front = new THREE.LatheGeometry(points, RADIAL_SEGMENTS / 2, -Math.PI / 2, Math.PI);
+  const front = new THREE.LatheGeometry(points, segments / 2, -Math.PI / 2, Math.PI);
   projectUVs(front, false);
-  const back = new THREE.LatheGeometry(points, RADIAL_SEGMENTS / 2, Math.PI / 2, Math.PI);
+  const back = new THREE.LatheGeometry(points, segments / 2, Math.PI / 2, Math.PI);
   projectUVs(back, true);
   const geometries = [front, back, ...extra];
-  if (cuts.bottom) geometries.push(cutGeometry(TORRE_PROFILE[from][0], TORRE_PROFILE[from][1], false));
-  if (cuts.top) geometries.push(cutGeometry(TORRE_PROFILE[to][0], TORRE_PROFILE[to][1], true));
+  if (cuts.bottom) geometries.push(cutGeometry(TORRE_PROFILE[from][0], TORRE_PROFILE[from][1], false, segments));
+  if (cuts.top) geometries.push(cutGeometry(TORRE_PROFILE[to][0], TORRE_PROFILE[to][1], true, segments));
   return fuse(geometries);
 }
 
@@ -260,15 +265,16 @@ export function Torre() {
   const maxAnisotropy = useThree((state) => state.gl.capabilities.getMaxAnisotropy());
 
   const parts = useMemo(() => {
+    const segments = radialSegments();
     const last = TORRE_PROFILE.length - 1;
     const baseCut = TORRE_PROFILE.findIndex(([, y]) => y >= TORRE_CUTS.base);
     const crownCut = TORRE_PROFILE.findIndex(([, y]) => y >= TORRE_CUTS.crown);
     const merlons = mergeGeometries(TORRE_MERLONS.spans.map(([a0, a1]) => merlonGeometry(a0, a1)));
     flatUVs(merlons, NAVY_UV);
 
-    const base = partGeometry(0, baseCut, { bottom: false, top: true });
-    const body = partGeometry(baseCut, crownCut, { bottom: true, top: true });
-    const crown = partGeometry(crownCut, last, { bottom: true, top: false }, [merlons]);
+    const base = partGeometry(0, baseCut, { bottom: false, top: true }, segments);
+    const body = partGeometry(baseCut, crownCut, { bottom: true, top: true }, segments);
+    const crown = partGeometry(crownCut, last, { bottom: true, top: false }, segments, [merlons]);
 
     const textures = mioloTextures(maxAnisotropy);
     const material = new THREE.MeshPhysicalMaterial({

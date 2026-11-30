@@ -85,9 +85,16 @@ export function DiagnosticQuiz(props: Props) {
   const done = step === questions.length;
   const stage = done ? stageOf(questions, answers) : null;
 
-  // depois de cada resposta o foco vai para o título novo: quem usa teclado ou leitor de tela acompanha a troca
+  // depois de cada resposta o foco vai para o título novo e a seção volta ao topo: quem usa teclado ou
+  // leitor de tela acompanha a troca sem perder o lugar
   useEffect(() => {
-    if (touched.current) heading.current?.focus({ preventScroll: true });
+    if (!touched.current) return;
+    const section = heading.current?.closest("section");
+    if (section) {
+      const top = section.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top: Math.max(0, top), behavior: "instant" as ScrollBehavior });
+    }
+    heading.current?.focus({ preventScroll: true });
   }, [step]);
 
   const go = (next: readonly number[], dir: number) => {
@@ -119,7 +126,7 @@ export function DiagnosticQuiz(props: Props) {
                 {stage ? (
                   <>
                     <p className="quiz__meta">{ui.resultLabel}</p>
-                    <h3 ref={heading} tabIndex={-1} className="display quiz__result">
+                    <h3 ref={heading} tabIndex={-1} className="display quiz__result" aria-live="polite">
                       {results[stage].verb}
                       <span className="quiz__part">{results[stage].partName}</span>
                     </h3>
@@ -150,13 +157,27 @@ export function DiagnosticQuiz(props: Props) {
                         ))}
                       </div>
                     </div>
-                    <h3 ref={heading} tabIndex={-1} className="display quiz__question">
+                    <h3 ref={heading} tabIndex={-1} className="display quiz__question" aria-live="polite">
                       {questions[step].text}
                     </h3>
-                    <ul className="quiz__options">
+                    <ul className="quiz__options" role="radiogroup" aria-label={questions[step].text}>
                       {questions[step].options.map((option, i) => (
                         <li key={option.label}>
-                          <button type="button" className="quiz__option" onClick={() => go([...answers, i], 1)}>
+                          <button
+                            type="button"
+                            className="quiz__option"
+                            role="radio"
+                            aria-checked={false}
+                            onClick={() => go([...answers, i], 1)}
+                            onKeyDown={(e) => {
+                              if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                              e.preventDefault();
+                              const buttons = [...(e.currentTarget.closest("ul")?.querySelectorAll("button") ?? [])];
+                              const at = buttons.indexOf(e.currentTarget);
+                              const next = e.key === "ArrowDown" || e.key === "ArrowRight" ? (at + 1) % buttons.length : (at - 1 + buttons.length) % buttons.length;
+                              buttons[next]?.focus();
+                            }}
+                          >
                             {option.label}
                           </button>
                         </li>

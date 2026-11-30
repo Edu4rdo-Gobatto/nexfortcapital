@@ -7,6 +7,7 @@ import { Faq } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
 import { Signature } from "@/components/sections/Signature";
 import { SplitBlock } from "@/components/sections/SplitBlock";
+import { StickyCta } from "@/components/sections/StickyCta";
 import { TorreStage } from "@/components/torre/TorreStage";
 import { blocks, DIAGNOSTIC_AFTER, FAQ_AFTER } from "@/content/nexfort";
 
@@ -36,6 +37,7 @@ export default function Home() {
           <Signature />
         </main>
         <Footer />
+        <StickyCta />
       </TorreStage>
     </>
   );

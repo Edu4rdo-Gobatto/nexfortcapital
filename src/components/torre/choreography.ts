@@ -94,6 +94,14 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 const DOCKED_TURN = 30 * DEG;
 
 /**
+ * Troca de âncora no celular: a Torre some ao longo desta fração da altura da tela em torno do ponto da troca
+ * (antes era 0,25: o esmaecimento cabia entre dois quadros e lia como corte). Assentamento: nesta fração de rolagem
+ * em torno de cada descanso ela está sempre inteira, por mais próximas que as âncoras estejam.
+ */
+const FADE_ZONE = 0.6;
+const SETTLE_ZONE = 0.3;
+
+/**
  * Giro (rad) em que a face fica virada para o lado do texto. A normal da frente é (sen θ, 0, cos θ) e a do
  * verso é (−sen θ, 0, −cos θ): frente à esquerda = −35°, à direita = +35°; verso à direita = 215°, à esquerda
  * = 145°. De frente, sem lado ("centro"): 0° (frente) ou 180° (verso).
@@ -186,6 +194,8 @@ export function poseAt(s: number, rests: Rest[], opts: PoseOptions): Pose {
     // Celular (empilhado) e "menos movimento": a Torre não viaja. Fica presa à âncora visível mais próxima do meio
     // da tela. No celular a troca de âncora acontece com as duas fora da tela; onde as duas ainda aparecem (tela
     // larga com menos movimento), ela some numa e reaparece na outra: a opacidade zera no ponto da troca.
+    // A troca é um esmaecimento visível (não um corte): some perto de um descanso e reaparece no seguinte, com a
+    // Torre sempre inteira no descanso (zona de assentamento).
     const middle = s + opts.vh / 2;
     let best = -1;
     let nearest = Infinity;
@@ -202,7 +212,11 @@ export function poseAt(s: number, rests: Rest[], opts: PoseOptions): Pose {
       }
     });
     if (best < 0) return dockedAt(rests[0], s, opts, 0);
-    return dockedAt(rests[best], s, opts, clamp((second - nearest) / (0.25 * opts.vh), 0, 1));
+    const fade = clamp((second - nearest) / (FADE_ZONE * opts.vh), 0, 1);
+    // perto do descanso desta âncora (na rolagem): sempre inteira, por mais próximas que as âncoras estejam
+    const restDist = Math.abs(s - rests[best].s);
+    const settled = 1 - clamp(restDist / (SETTLE_ZONE * opts.vh), 0, 1);
+    return dockedAt(rests[best], s, opts, Math.max(fade, settled));
   }
 
   // antes do primeiro descanso e depois do último, a Torre é do bloco: sobe e desce com a página

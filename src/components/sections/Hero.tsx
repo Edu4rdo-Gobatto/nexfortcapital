@@ -19,17 +19,17 @@ export function Hero() {
     <section
       data-torre-section=""
       id="topo"
-      className="on-navy relative flex min-h-svh items-center bg-navy-mid px-(--gutter) pt-24 pb-16 text-paper lg:py-24"
+      className="on-navy relative flex min-h-svh items-center bg-navy-mid px-(--gutter) pt-[calc(5.5rem+env(safe-area-inset-top))] pb-[calc(4rem+env(safe-area-inset-bottom))] text-paper lg:py-24"
     >
       <div className="mx-auto grid w-full max-w-(--page-max) grid-cols-1 items-center gap-y-6 lg:grid-cols-12 lg:gap-x-8">
         {/* no celular a Torre é mais baixa (31svh): os dois caminhos cabem na primeira tela */}
-        <TorreAnchor id="hero" face="frente" facing="esquerda" className="h-[31svh] lg:order-2 lg:col-span-5 lg:col-start-8 lg:h-[78svh]" />
+        <TorreAnchor id="hero" face="frente" facing="esquerda" className="order-2 h-[31svh] lg:order-2 lg:col-span-5 lg:col-start-8 lg:h-[78svh]" />
 
-        <div className="layer lg:order-1 lg:col-span-7">
+        <div className="layer order-1 lg:order-1 lg:col-span-7">
           <p className="eyebrow hero-fade" style={order(0)}>
             {hero.eyebrow}
           </p>
-          <h1 className="display mt-5 text-[clamp(3rem,6.2vw,6rem)]">
+          <h1 className="display mt-5 text-[clamp(2.5rem,11vw,2.75rem)] lg:text-[clamp(3rem,6.2vw,6rem)]">
             {lines.map((line, i) => (
               <span key={line} className="hero-line" style={order(i + 1)}>
                 {line}
