@@ -56,7 +56,7 @@ function TowerMeter({ tower, level }: { tower: Props["tower"]; level: number }) 
         <m.rect
           width={tower.width}
           height={tower.height}
-          fill="var(--color-amber)"
+          className="fill-laranja-ambar"
           initial={false}
           animate={{ y: tower.height * (1 - level) }}
           transition={SPRING}

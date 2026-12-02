@@ -23,7 +23,7 @@ export function Diagnostic() {
       data-torre-section=""
       id={diagnostic.id}
       aria-labelledby={titleId}
-      className="layer on-navy flex items-center bg-navy px-(--gutter) py-24 text-paper lg:min-h-svh lg:py-32"
+      className="layer on-navy flex items-center bg-azul-marinho px-(--gutter) py-24 text-branco-fundo lg:min-h-svh lg:py-32"
     >
       <TorreAnchor id={diagnostic.id} hidden fill={0.5} className="pointer-events-none absolute inset-0" />
       <div className="relative mx-auto grid w-full max-w-(--page-max) grid-cols-1 gap-y-14 lg:grid-cols-12 lg:gap-x-8">
@@ -34,10 +34,10 @@ export function Diagnostic() {
           <h2 id={titleId} data-reveal-title="" className="display display-section mt-5">
             {diagnostic.title}
           </h2>
-          <p data-reveal-item="" className="mt-7 max-w-[40ch] text-lg leading-relaxed text-paper/80">
+          <p data-reveal-item="" className="mt-7 max-w-[40ch] text-lg leading-relaxed text-branco-fundo/80">
             {diagnostic.lead}
           </p>
-          <p data-reveal-item="" className="mt-6 max-w-[40ch] text-sm leading-relaxed text-paper/65">
+          <p data-reveal-item="" className="mt-6 max-w-[40ch] text-sm leading-relaxed text-branco-fundo/65">
             {diagnostic.privacy}
           </p>
         </Reveal>

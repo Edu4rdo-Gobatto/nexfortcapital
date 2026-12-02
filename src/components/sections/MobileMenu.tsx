@@ -67,7 +67,7 @@ export function MobileMenu() {
       {open ? (
         <div ref={panel} id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" className="mobile-menu__panel">
           <div className="flex h-12 items-center justify-between">
-            <span className="text-sm font-semibold text-ink-soft">Menu</span>
+            <span className="text-sm font-semibold text-cinza-texto">Menu</span>
             <button
               ref={closeBtn}
               type="button"

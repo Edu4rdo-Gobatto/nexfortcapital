@@ -17,19 +17,19 @@ export function Signature() {
         <div data-torre-section="" className="flex min-h-[84svh] items-center justify-center py-24">
           <div className="lockup">
             <TorreAnchor id="assinatura" face="frente" facing="centro" elev={0} shadow={0} className="lockup__torre" />
-            <Wordmark className="lockup__name text-ink" title={company.name} />
+            <Wordmark className="lockup__name text-preto-texto" title={company.name} />
             <p className="lockup__areas">{company.areas.join(" | ")}</p>
           </div>
         </div>
       </section>
 
-      <section id="contato" aria-labelledby="contato-titulo" className="layer on-navy bg-navy px-(--gutter) pt-20 pb-16 text-paper lg:pt-28">
+      <section id="contato" aria-labelledby="contato-titulo" className="layer on-navy bg-azul-marinho px-(--gutter) pt-20 pb-16 text-branco-fundo lg:pt-28">
         <div className="mx-auto grid w-full max-w-(--page-max) grid-cols-1 gap-y-12 lg:grid-cols-12 lg:gap-x-8">
           <Reveal from="left" className="lg:col-span-6">
             <h2 id="contato-titulo" data-reveal-title="" className="display text-[clamp(2.75rem,5.4vw,5rem)]">
               {signature.title}
             </h2>
-            <p data-reveal-item="" className="mt-6 max-w-[40ch] text-lg leading-relaxed text-paper/80">
+            <p data-reveal-item="" className="mt-6 max-w-[40ch] text-lg leading-relaxed text-branco-fundo/80">
               {signature.text}
             </p>
             <div data-reveal-item="" className="mt-9">

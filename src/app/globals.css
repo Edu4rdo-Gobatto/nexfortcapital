@@ -1,53 +1,42 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------ tokens (cinco cores: a interface é quieta)
-   O calor (âmbar, laranja, vermelho) mora na escultura: o urso e o touro da Torre 3D. Em volta dela, só o fundo, o
-   marinho, a tinta e UMA cor de destaque, o âmbar, no botão e no filete de progresso. */
-
 @theme inline {
   --font-display: var(--font-newsreader), "Times New Roman", serif;
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Cores do projeto: mude aqui para atualizar o site inteiro */
 @theme {
-  /* fundo. Neutro tingido ANÁLOGO ao marinho (matiz a ~27° dele, croma ~0,005): conversa com o índigo, sem o
-     clínico do cinza puro. O porcelana antigo (#f3f1ec) era tingido para o lado do destaque, a ~178° do marinho. */
-  --color-paper: #f6f5f9; /* oklch(0.972 0.005 297.7) */
-  --color-paper-deep: #ebe9f2; /* oklch(0.938 0.012 296.3): bloco de programas, separando o diagnóstico escuro dos sócios */
-  /* marinho do logo, medido. A Torre, os títulos, o diagnóstico e o fecho (contato e rodapé). */
-  --color-navy: #0c035b; /* oklch(0.224 0.140 270.9) */
-  /* azul intermediário (mais claro que o marinho da Torre e do diagnóstico): cria contraste real atrás da Torre no Hero e no Método */
-  --color-navy-mid: #2d3880;
-  /* destaque: o complementar da marca. O âmbar do logo está a 165° do marinho. Só no botão e no filete de
-     progresso, e como rótulo sobre o marinho. NUNCA como texto sobre fundo claro (1,7:1); texto marinho sobre ele
-     tem 9,5:1. */
-  --color-amber: #fbae14; /* oklch(0.805 0.166 76.2) */
-  --color-amber-hover: #ffc247;
-  /* texto: a tinta (matiz 285°, análoga ao marinho) e a tinta suave (7,7:1 sobre o fundo: AAA) */
-  --color-ink: #14122b;
-  --color-ink-soft: #4d4b63;
-  --color-line: rgb(20 18 43 / 0.14);
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1); /* curva padrão do projeto (CLAUDE.md) */
+  --color-azul-marinho: #0c035b;
+  --color-azul-medio: #2d3880;
+  --color-azul-royal: #2245A7;
+  --color-azul-claro: #48b2dc;
+
+  --color-laranja-ambar: #fbae14;
+  --color-laranja-ambar-hover: #ffc247;
+  --color-laranja-forte: #ef420d;
+
+  --color-branco-fundo: #f6f5f9;
+  --color-cinza-fundo: #ebe9f2;
+  --color-preto-texto: #14122b;
+  --color-cinza-texto: #4d4b63;
+  --color-cinza-linha: rgb(20 18 43 / 0.14);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
   --gutter: clamp(1.25rem, 5vw, 3.5rem);
   --page-max: 90rem;
-  /* um só movimento de entrada (hero e revelação): quanto sobe, quanto desliza, quanto dura, intervalo entre itens */
   --enter-rise: 24px;
   --enter-slide: 48px;
   --enter-duration: 900ms;
   --enter-stagger: 80ms;
-  /* com "menos movimento": só opacidade */
   --enter-fade-duration: 500ms;
   --enter-fade-stagger: 40ms;
   color-scheme: light;
 }
 
-/* ------------------------------------------------------------------ camadas
-   Duas camadas acima do canvas da Torre: o canvas (z-index 1) fica sobre os fundos das seções (sem z-index) e
-   abaixo do texto (classe .layer, z-index 2). Seção com fundo opaco (diagnóstico, dúvidas, contato, rodapé) leva
-   .layer inteira: a Torre passa por trás dela. */
 .layer {
   position: relative;
   z-index: 2;
@@ -55,8 +44,7 @@
 
 @layer base {
   html {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    @apply bg-branco-fundo text-preto-texto;
     width: 100%;
     min-width: 0;
     overflow-x: clip;
@@ -77,7 +65,6 @@
     overflow-wrap: break-word;
   }
 
-  /* nada passa de 100vw: o vazamento horizontal mais comum no celular */
   img,
   video,
   canvas,
@@ -85,6 +72,7 @@
   iframe {
     max-width: 100%;
   }
+
   p,
   h1,
   h2,
@@ -96,11 +84,9 @@
   }
 
   ::selection {
-    background-color: var(--color-navy);
-    color: var(--color-paper);
+    @apply bg-azul-marinho text-branco-fundo;
   }
 
-  /* toque: sem o atraso do toque duplo e com um realce intencional (a tinta do marinho, translúcida) */
   a[href],
   button:not(:disabled),
   summary {
@@ -108,203 +94,164 @@
     touch-action: manipulation;
     -webkit-tap-highlight-color: rgb(12 3 91 / 0.12);
   }
+
   button:disabled {
     cursor: not-allowed;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-navy);
-    outline-offset: 3px;
+    @apply outline-2 outline-offset-[3px] outline-azul-marinho;
   }
-  /* sobre o rodapé marinho o foco passa a âmbar (3:1 no mínimo) */
+
   .on-navy :focus-visible {
-    outline-color: var(--color-amber);
+    @apply outline-laranja-ambar;
   }
 }
 
-/* ------------------------------------------------------------------ tipografia e controles */
-
 @layer components {
+  /* Tipografia */
   .display {
+    @apply text-azul-marinho;
     font-family: var(--font-newsreader), "Times New Roman", serif;
     font-weight: 400;
     letter-spacing: -0.022em;
     line-height: 1.02;
     text-wrap: balance;
-    color: var(--color-navy);
   }
-  /* título de seção (blocos e contato) */
+
   .display-section {
     font-size: clamp(1.875rem, 8vw, 3.75rem);
   }
 
-  /* rótulo de seção: frase comum, sem caixa-alta espaçada (o nome da área já é informação, não enfeite) */
   .eyebrow {
+    @apply text-cinza-texto;
     font-size: 0.9375rem;
     font-weight: 600;
     letter-spacing: 0.005em;
     line-height: 1.4;
-    color: var(--color-ink-soft);
   }
 
-  /* sobre o marinho (diagnóstico, rodapé): títulos claros e rótulo âmbar (9,5:1, o inverso do botão) */
-  .on-navy .display {
-    color: var(--color-paper);
+  /* Ajustes sobre fundo azul escuro */
+  .on-navy .display,
+  .on-navy .torre-labels__name {
+    @apply text-branco-fundo;
   }
   .on-navy .eyebrow {
-    color: var(--color-amber);
+    @apply text-laranja-ambar;
   }
-  /* o link de texto sobre o marinho: claro, com o sublinhado discreto que acende no hover */
   .on-navy .text-link {
-    color: var(--color-paper);
-    text-decoration-color: rgb(246 245 249 / 0.35);
+    @apply text-branco-fundo decoration-branco-fundo/35;
   }
   .on-navy .hero-index {
-    color: rgb(246 245 249 / 0.78);
-    border-top-color: rgb(251 174 20 / 0.45);
+    @apply text-branco-fundo/80 border-t-laranja-ambar/45;
   }
   .on-navy .list-rule {
-    border-top-color: var(--color-amber);
-  }
-  .on-navy .torre-labels__name {
-    color: var(--color-paper);
+    @apply border-t-laranja-ambar;
   }
   .on-navy .torre-labels__name small {
-    color: rgb(246 245 249 / 0.72);
+    @apply text-branco-fundo/70;
   }
 
-  /* navegação do cabeçalho e índice do hero: links discretos, cor mais forte só no hover */
+  /* Links e botões */
   .nav-link,
   .hero-index {
-    position: relative;
-    color: var(--color-ink-soft);
-    font-weight: 500;
-    transition: color 200ms ease;
+    @apply relative text-cinza-texto transition-colors duration-200;
+  }
+  .nav-link {
+    font-weight: 700;
+    letter-spacing: 0.01em;
   }
   .nav-link::after,
   .hero-index::after {
     content: "";
     position: absolute;
-    inset: -0.75rem -0.5rem; /* área de toque */
+    inset: -0.75rem -0.5rem;
   }
   .hero-index {
-    display: inline-flex;
-    align-items: center;
+    @apply inline-flex items-center border-t border-azul-marinho font-medium;
     min-width: 12rem;
-    min-height: 2.75rem; /* 44px */
+    min-height: 2.75rem;
     padding-top: 0.9rem;
-    border-top: 1px solid var(--color-navy); /* o fio marinho; só o nome da frente muda de tom no hover */
-    transition:
-      color 200ms ease,
-      border-top-color 200ms ease;
+    transition: color 200ms ease, border-top-color 200ms ease;
   }
 
-  /* Ação principal: âmbar (o destaque) com texto marinho (9,5:1), sem sombra. Hover só aqui, em elemento clicável. */
   .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%; /* no celular o botão principal ocupa a largura; a partir de 640 px, a do texto */
-    min-height: 3.25rem; /* altura mínima, não fixa: um texto longo quebra em duas linhas dentro do botão */
+    @apply inline-flex w-full items-center justify-center rounded-[2px] bg-laranja-ambar text-azul-marinho font-semibold text-center sm:w-auto;
+    min-height: 3.25rem;
     padding: 0.7rem 1.75rem;
     line-height: 1.25;
-    text-align: center;
-    border-radius: 2px;
-    background-color: var(--color-amber);
-    color: var(--color-navy);
-    font-weight: 600;
     letter-spacing: 0.01em;
-    transition:
-      background-color 200ms ease,
-      transform 140ms var(--ease-out-quint);
+    transition: background-color 200ms ease, transform 140ms var(--ease-out-quint);
   }
   .button:active {
     transform: scale(0.98);
   }
-  @media (min-width: 640px) {
-    .button {
-      width: auto;
-    }
+  .button--small {
+    width: auto;
+    min-height: 3rem;
+    padding: 0.4rem 1.1rem;
+    font-size: 0.875rem;
   }
 
   .text-link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem; /* 44px: alvo mínimo mesmo nos links inline */
+    @apply relative inline-flex items-center text-azul-marinho font-medium underline decoration-1 decoration-cinza-linha transition-[text-decoration-color] duration-200;
+    min-height: 2.75rem;
     gap: 0.6rem;
-    color: var(--color-navy);
-    font-weight: 500;
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
     text-underline-offset: 0.35em;
-    text-decoration-color: var(--color-line);
-    transition: text-decoration-color 200ms ease;
   }
-  /* área de toque de ~44 px de altura: o texto tem ~27 px */
   .text-link::after {
     content: "";
     position: absolute;
     inset: -0.6rem -0.3rem;
   }
-  /* Pular para o conteúdo: aparece só com o foco do teclado (sem animação: é ação de teclado) */
+
   .skip-link {
-    position: absolute;
+    @apply absolute z-30 rounded-[2px] bg-azul-marinho text-branco-fundo font-medium;
     inset-inline-start: var(--gutter);
     top: 0.75rem;
-    z-index: 30;
     padding: 0.6rem 1rem;
-    border-radius: 2px;
-    background-color: var(--color-navy);
-    color: var(--color-paper);
-    font-weight: 500;
     transform: translateY(-300%);
   }
   .skip-link:focus-visible {
+    @apply outline-laranja-ambar;
     transform: none;
-    outline-color: var(--color-amber);
+  }
+
+  .focus-ring:focus-visible {
+    @apply rounded-[2px] outline-2 outline-offset-[3px] outline-azul-marinho;
+  }
+
+  .list-rule {
+    @apply border-t-2 border-azul-marinho;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .button:hover {
-      background-color: var(--color-amber-hover);
+      @apply bg-laranja-ambar-hover;
     }
-    .text-link:hover {
+    .text-link:hover,
+    .quiz__link:hover {
       text-decoration-color: currentColor;
     }
     .nav-link:hover,
     .hero-index:hover {
-      color: var(--color-navy);
-    }
-    .on-navy .hero-index:hover {
-      color: var(--color-paper);
-      border-top-color: var(--color-amber);
+      @apply text-azul-marinho;
     }
     .hero-index:hover {
-      border-top-color: var(--color-navy);
+      @apply border-t-azul-marinho;
+    }
+    .on-navy .hero-index:hover {
+      @apply text-branco-fundo border-t-laranja-ambar;
     }
     .footer-link:hover {
-      color: var(--color-paper);
+      @apply text-branco-fundo;
     }
     .quiz__option:hover {
-      border-color: var(--color-amber);
-      background-color: rgb(246 245 249 / 0.06);
-    }
-    .quiz__link:hover {
-      text-decoration-color: currentColor;
+      @apply border-laranja-ambar bg-branco-fundo/6;
     }
   }
 
-  .focus-ring:focus-visible {
-    outline: 2px solid var(--color-navy);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  /* ---------------------------------------------------------------- método: nomes das etapas na Torre desmontada
-     Cada item fica na altura do centro da sua parte (--at, fração da âncora) e começa na borda dela (--reach, em %
-     da altura: a âncora é um contêiner de tamanho, então 1cqh = 1% da altura). O palco (TorreStage) acende a lista
-     quando a Torre 3D termina de abrir; sem WebGL ela fica apagada. */
+  /* Etapas ao lado da Torre desmontada */
   .torre-labels {
     position: absolute;
     inset: 0;
@@ -322,31 +269,25 @@
     white-space: nowrap;
   }
   .torre-labels__line {
+    @apply bg-laranja-ambar;
     width: clamp(0.75rem, 3vw, 3.5rem);
     height: 2px;
-    background-color: var(--color-amber);
   }
   .torre-labels__number {
     font-size: clamp(1.5rem, 2.4vw, 2.25rem);
     line-height: 1;
   }
   .torre-labels__name {
-    display: flex;
-    flex-direction: column;
+    @apply flex flex-col text-azul-marinho font-semibold;
     font-size: clamp(0.875rem, 1.1vw, 1.0625rem);
-    font-weight: 600;
     line-height: 1.25;
-    color: var(--color-navy);
   }
   .torre-labels__name small {
+    @apply text-cinza-texto font-medium;
     font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--color-ink-soft);
   }
 
-  /* ---------------------------------------------------------------- diagnóstico (sobre o marinho)
-     Medidor (a Torre do logo em contorno) à esquerda, pergunta à direita. A altura do painel é fixa: trocar de
-     pergunta não empurra a página. */
+  /* Diagnóstico */
   .quiz {
     display: grid;
     grid-template-columns: clamp(4rem, 14vw, 9.5rem) minmax(0, 1fr);
@@ -360,17 +301,15 @@
     overflow: visible;
   }
   .quiz__meter-shape {
-    fill: rgb(246 245 249 / 0.07);
+    @apply fill-branco-fundo/7;
   }
   .quiz__meter-outline {
-    fill: none;
-    stroke: rgb(246 245 249 / 0.5);
+    @apply fill-none stroke-branco-fundo/50;
     stroke-width: 1;
   }
   .quiz__panel {
     min-height: 27rem;
   }
-  /* em tela larga o resultado é o estado mais alto: o painel já nasce com essa altura */
   @media (min-width: 64rem) {
     .quiz__panel {
       min-height: 31rem;
@@ -383,21 +322,20 @@
     gap: 1.5rem;
   }
   .quiz__meta {
+    @apply text-branco-fundo/70 font-medium;
     font-size: 0.9375rem;
-    font-weight: 500;
-    color: rgb(246 245 249 / 0.7);
   }
   .quiz__steps {
     display: flex;
     gap: 0.35rem;
   }
   .quiz__steps span {
+    @apply bg-branco-fundo/22;
     width: 1.75rem;
     height: 2px;
-    background-color: rgb(246 245 249 / 0.22);
   }
   .quiz__steps span[data-done] {
-    background-color: var(--color-amber);
+    @apply bg-laranja-ambar;
   }
   .quiz__question {
     margin-top: 1.25rem;
@@ -411,44 +349,25 @@
     margin-top: 1.75rem;
   }
   .quiz__option {
-    display: block;
-    width: 100%;
+    @apply block w-full rounded-[2px] border border-branco-fundo/28 text-branco-fundo font-medium text-left cursor-pointer;
     min-height: 3.5rem;
     padding: 0.9rem 1.25rem;
-    border: 1px solid rgb(246 245 249 / 0.28);
-    border-radius: 2px;
-    color: var(--color-paper);
     font-size: 1.0625rem;
-    font-weight: 500;
-    text-align: left;
-    cursor: pointer;
-    transition:
-      border-color 200ms ease,
-      background-color 200ms ease,
-      transform 140ms var(--ease-out-quint);
+    transition: border-color 200ms ease, background-color 200ms ease, transform 140ms var(--ease-out-quint);
   }
   .quiz__option:active {
     transform: scale(0.985);
   }
   .quiz__link {
-    position: relative;
+    @apply relative inline-flex items-center text-branco-fundo/80 font-medium underline decoration-1 decoration-branco-fundo/35 cursor-pointer transition-[text-decoration-color] duration-200;
     margin-top: 1.5rem;
-    min-height: 3rem; /* voltar/refazer: alvo de 48px */
-    display: inline-flex;
-    align-items: center;
-    color: rgb(246 245 249 / 0.8);
-    font-weight: 500;
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
+    min-height: 3rem;
     text-underline-offset: 0.35em;
-    text-decoration-color: rgb(246 245 249 / 0.35);
-    cursor: pointer;
-    transition: text-decoration-color 200ms ease;
   }
   .quiz__link::after {
     content: "";
     position: absolute;
-    inset: -0.6rem -0.4rem; /* área de toque */
+    inset: -0.6rem -0.4rem;
   }
   .quiz__result {
     margin-top: 0.75rem;
@@ -456,20 +375,18 @@
     outline: none;
   }
   .quiz__part {
-    display: block;
+    @apply block text-laranja-ambar font-semibold;
     margin-top: 0.6rem;
     font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
     font-size: 1.0625rem;
-    font-weight: 600;
     letter-spacing: 0;
     line-height: 1.4;
-    color: var(--color-amber);
   }
   .quiz__text {
+    @apply text-branco-fundo/82;
     max-width: 44ch;
     margin-top: 1.1rem;
     line-height: 1.6;
-    color: rgb(246 245 249 / 0.82);
   }
   .quiz__actions {
     display: flex;
@@ -482,79 +399,57 @@
     margin-top: 0;
   }
   .quiz__note {
+    @apply text-branco-fundo/60;
     margin-top: 1.5rem;
     font-size: 0.875rem;
-    color: rgb(246 245 249 / 0.6);
   }
 
-  /* ---------------------------------------------------------------- cabeçalho fixo
-     Transparente no topo (sobre o Hero escuro: texto claro); com fundo claro e um fio embaixo depois de rolar
-     (HeaderShell marca data-scrolled). O filete de progresso só muda de escala. */
+  /* Cabeçalho fixo */
   .site-header {
-    position: fixed;
-    inset-inline: 0;
-    top: 0;
-    z-index: 20;
+    @apply fixed inset-x-0 top-0 z-20 border-b border-transparent text-branco-fundo;
     padding-inline: var(--gutter);
     padding-top: env(safe-area-inset-top);
-    color: var(--color-paper);
-    transition:
-      background-color 300ms ease,
-      color 300ms ease,
-      box-shadow 300ms ease;
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
   }
   .site-header:not([data-scrolled]) .nav-link {
-    color: rgb(246 245 249 / 0.78);
+    @apply text-branco-fundo;
   }
   .site-header:not([data-scrolled]) .focus-ring:focus-visible {
-    outline-color: var(--color-amber);
+    @apply outline-azul-claro;
   }
   @media (hover: hover) and (pointer: fine) {
     .site-header:not([data-scrolled]) .nav-link:hover {
-      color: var(--color-paper);
+      @apply text-branco-fundo;
     }
   }
   .site-header[data-scrolled] {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
-    box-shadow: 0 1px 0 var(--color-line);
+    @apply bg-branco-fundo text-preto-texto border-cinza-linha;
+  }
+  .site-header[data-scrolled] .nav-link {
+    @apply text-preto-texto;
   }
   .site-header__progress {
+    @apply bg-laranja-ambar;
     position: absolute;
     inset: auto 0 0;
     height: 2px;
-    background-color: var(--color-amber);
     transform: scaleX(0);
     transform-origin: left;
   }
 
-  /* variação do botão: pequeno (cabeçalho) */
-  .button--small {
-    width: auto;
-    min-height: 3rem; /* 48px: alvo mínimo no celular */
-    padding: 0.4rem 1.1rem;
-    font-size: 0.875rem;
-  }
-
-  /* filete marinho no topo das listas dos blocos (a mesma régua das dúvidas) */
-  .list-rule {
-    border-top: 2px solid var(--color-navy);
-  }
-
-  /* ---------------------------------------------------------------- dúvidas (<details> nativo)
-     O sinal de mais gira para virar um xis; a resposta entra com opacidade e um pequeno deslocamento. */
+  /* Dúvidas (FAQ) */
   .faq {
-    border-top: 2px solid var(--color-navy);
+    @apply border-t-2 border-azul-marinho;
   }
   .faq__item {
-    border-bottom: 1px solid var(--color-line);
+    @apply border-b border-cinza-linha;
   }
   .faq__question {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    min-height: 3.5rem; /* 56px: alvo folgado no celular */
+    min-height: 3.5rem;
     padding-block: 1rem;
     font-size: clamp(1.25rem, 1.6vw, 1.5rem);
     cursor: pointer;
@@ -576,11 +471,11 @@
   }
   .faq__mark::before,
   .faq__mark::after {
+    @apply bg-azul-marinho;
     content: "";
     position: absolute;
     inset: calc(50% - 1px) 0 auto;
     height: 2px;
-    background-color: var(--color-navy);
   }
   .faq__mark::after {
     transform: rotate(90deg);
@@ -589,27 +484,22 @@
     transform: rotate(45deg);
   }
   .faq__answer {
+    @apply text-cinza-texto;
     max-width: 58ch;
     padding-bottom: 1.5rem;
-    color: var(--color-ink-soft);
     animation: faq-in 420ms var(--ease-out-quint) both;
   }
 
-  /* ---------------------------------------------------------------- rodapé */
+  /* Rodapé e assinatura */
   .footer-title {
+    @apply text-laranja-ambar font-semibold;
     font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--color-amber);
   }
   .footer-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem; /* 44px */
-    color: rgb(246 245 249 / 0.8);
-    transition: color 200ms ease;
+    @apply inline-flex items-center text-branco-fundo/80 transition-colors duration-200;
+    min-height: 2.75rem;
   }
 
-  /* Assinatura: a Torre 3D sobre o nome, nas proporções medidas no logo original. */
   .lockup {
     --lockup-w: min(84vw, 54rem);
     width: var(--lockup-w);
@@ -625,7 +515,6 @@
     width: 100%;
     margin-top: calc(var(--lockup-w) * 0.0209);
   }
-  /* a linha de áreas ocupa a largura do nome, como no logo: uma linha só, justificada */
   .lockup__areas {
     width: 100%;
     margin-top: calc(var(--lockup-w) * 0.0187);
@@ -638,7 +527,6 @@
     text-align-last: justify;
     white-space: nowrap;
   }
-  /* medido: em tela larga o texto natural ocupa 81% do nome nesse tamanho; letras pequenas rendem mais largas */
   @media (min-width: 768px) {
     .lockup__areas {
       font-size: calc(var(--lockup-w) * 0.025);
@@ -646,28 +534,22 @@
   }
 }
 
-/* ------------------------------------------------------------------ palco da Torre */
-
+/* Palco 3D da Torre */
 .torre-stage {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: var(--stage-h, 100lvh); /* a altura da tela medida pelo palco (TorreStage) */
-  z-index: 1; /* acima dos fundos das seções, abaixo do texto (.layer) */
+  height: var(--stage-h, 100lvh);
+  z-index: 1;
   pointer-events: none;
 }
-/* Presa a uma âncora: o canvas deixa de ser fixo, fica sobre a âncora (o palco define o translate) e rola com a
-   página como qualquer imagem do bloco. */
 .torre-stage[data-docked] {
   position: absolute;
 }
-
-/* A âncora é um contêiner de tamanho: os nomes das etapas se medem pela altura dela (1cqh = 1%). */
 [data-torre-anchor] {
   container-type: size;
 }
-
 .torre-stage__inner {
   position: absolute;
   inset: 0;
@@ -677,27 +559,21 @@
 .torre-stage__inner[data-ready] {
   opacity: 1;
 }
-
-/* Reserva 2D: só sem WebGL (o palco marca data-webgl="off") ou sem JavaScript (<noscript> no layout). */
 .torre-fallback {
   display: none;
 }
 [data-webgl="off"] .torre-fallback {
   display: block;
 }
-
-/* o canvas cobre a tela: a rolagem vertical passa por ele sem sequestrar o dedo */
 .torre-stage canvas {
   touch-action: pan-y;
 }
 
-/* âncoras e seções: respiro do cabeçalho fixo ao pular por âncora */
 section[id],
 div[data-torre-section] {
   scroll-margin-top: 4.5rem;
 }
 
-/* texto auxiliar só para leitor de tela (anúncios do diagnóstico) */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -710,42 +586,42 @@ div[data-torre-section] {
   border: 0;
 }
 
-/* ------------------------------------------------------------------ menu mobile e CTA fixo */
+/* Menu mobile e botão flutuante do WhatsApp */
 .mobile-menu__panel {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  @apply fixed inset-0 z-40 flex flex-col gap-2 bg-branco-fundo text-preto-texto overflow-y-auto;
   padding: calc(1rem + env(safe-area-inset-top)) var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
-  background-color: var(--color-paper);
-  color: var(--color-ink);
-  overflow-y: auto;
 }
 .mobile-menu__link {
-  display: flex;
-  align-items: center;
-  min-height: 3rem; /* 48px */
+  @apply flex items-center text-azul-marinho font-bold;
+  min-height: 3rem;
   font-size: 1.25rem;
-  font-weight: 500;
-  color: var(--color-navy);
+  letter-spacing: 0.01em;
 }
 
-.sticky-cta {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 30;
-  padding: 0.625rem var(--gutter) calc(0.625rem + env(safe-area-inset-bottom));
-  background-color: color-mix(in srgb, var(--color-paper) 92%, transparent);
-  border-top: 1px solid var(--color-line);
+.whatsapp-float {
+  @apply fixed left-6 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-laranja-forte text-branco-fundo;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  box-shadow: 0 8px 24px rgb(1 33 45 / 0.35);
+  transition: transform 140ms var(--ease-out-quint), filter 200ms ease;
 }
-.sticky-cta .button {
-  min-height: 3.5rem; /* 56px + safe area no padding */
-  width: 100%;
+.whatsapp-float:active {
+  transform: scale(0.96);
 }
-/* o rodapé reserva a altura do CTA fixo para ele nunca cobrir o último conteúdo */
+.whatsapp-float:focus-visible {
+  @apply outline-2 outline-offset-2 outline-azul-claro ring-2 ring-azul-royal;
+}
+@media (forced-colors: active) {
+  .whatsapp-float:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .whatsapp-float:hover {
+    filter: brightness(0.9);
+  }
+}
+
 footer.layer {
   padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
 }
@@ -754,7 +630,7 @@ footer.layer {
     padding-bottom: 2.5rem;
   }
 }
-/* método no celular: os nomes das etapas nunca estouram a tela */
+
 @media (max-width: 39.99rem) {
   .torre-labels li {
     max-width: 38vw;
@@ -769,13 +645,7 @@ footer.layer {
   }
 }
 
-/* ------------------------------------------------------------------ um só movimento de entrada
-   O texto acompanha o movimento da cena. Desktop (≥ 64rem = 1024 px, o lg do Tailwind): entra do lado em que está,
-   em direção ao centro,
-   no mesmo sentido em que a Torre chega (câmera panorâmica). Abaixo disso (celular e tablet empilhado) a cena só
-   anda na vertical: o texto sobe. Os números ficam nos tokens --enter-* (em :root); só transform e opacity. */
-
-/* hero: CSS puro (keyframes no compositor): não espera o JavaScript e não atrasa o LCP. Texto à esquerda. */
+/* Animações de entrada */
 .hero-line {
   display: block;
 }
@@ -815,15 +685,11 @@ footer.layer {
   }
 }
 
-/* blocos (Reveal.tsx): só escondem com JavaScript ativo ([data-js], posto no <head>); sem JS, todo o texto aparece.
-   Os títulos entram linha a linha, sem máscara (com máscara, a linha que vem da esquerda mostraria o fim primeiro). */
 [data-js] [data-reveal] [data-reveal-item],
 [data-js] [data-reveal] .reveal-line {
   opacity: 0;
   transform: translateY(var(--enter-rise));
-  transition:
-    opacity var(--enter-duration) var(--ease-out-quint),
-    transform var(--enter-duration) var(--ease-out-quint);
+  transition: opacity var(--enter-duration) var(--ease-out-quint), transform var(--enter-duration) var(--ease-out-quint);
   transition-delay: calc(var(--i, 0) * var(--enter-stagger));
 }
 [data-js] [data-reveal] [data-reveal-title] {
@@ -833,9 +699,6 @@ footer.layer {
   opacity: 1;
 }
 
-/* Desktop com movimento normal: cada coluna esconde o texto do lado em que está (o atributo data-reveal-from da
-   coluna vira --enter-x, que os itens herdam; é fixo, não muda em tempo de execução). Com "menos movimento" nada
-   disto vale, e o texto só aparece. */
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
   [data-reveal-from="left"] {
     --enter-x: calc(var(--enter-slide) * -1);
@@ -853,8 +716,6 @@ footer.layer {
   opacity: 1;
   transform: none;
 }
-
-/* ------------------------------------------------------------------ menos movimento: só opacidade, mais curto */
 
 @media (prefers-reduced-motion: reduce) {
   .hero-line,

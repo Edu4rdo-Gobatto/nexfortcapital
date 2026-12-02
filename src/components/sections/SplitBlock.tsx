@@ -22,34 +22,34 @@ function Body({ block }: { block: Extract<Block, { kind: "items" | "steps" }> })
           ) : null}
           <ul className={LIST}>
             {block.items.map((item) => (
-              <li key={item.title} data-reveal-item="" className="border-b border-line py-4">
+              <li key={item.title} data-reveal-item="" className="border-b border-cinza-linha py-4">
                 <p className="font-semibold">{item.title}</p>
-                <p className="mt-1 text-[0.9375rem] text-ink-soft">{item.text}</p>
+                <p className="mt-1 text-[0.9375rem] text-cinza-texto">{item.text}</p>
               </li>
             ))}
           </ul>
           {block.note ? (
-            <p data-reveal-item="" className="mt-4 text-sm text-ink-soft">
+            <p data-reveal-item="" className="mt-4 text-sm text-cinza-texto">
               {block.note}
             </p>
           ) : null}
         </>
       );
     case "steps":
-      // etapas numeradas sobre o azul intermediário: a numeração é informação, na ordem das partes da Torre
+      // etapas numeradas sobre o azul médio: a numeração é informação, na ordem das partes da Torre
       return (
         <ol className={cn(LIST, "mt-7")}>
           {block.steps.map((step, i) => (
-            <li key={step.verb} data-reveal-item="" className="grid grid-cols-[2.75rem_1fr] gap-x-4 border-b border-paper/20 py-4">
-              <span aria-hidden="true" className="display text-[2.25rem] tabular-nums leading-none text-amber">
+            <li key={step.verb} data-reveal-item="" className="grid grid-cols-[2.75rem_1fr] gap-x-4 border-b border-branco-fundo/20 py-4">
+              <span aria-hidden="true" className="display text-[2.25rem] tabular-nums leading-none text-laranja-ambar">
                 {i + 1}
               </span>
               <div>
                 <h3 className="display text-[1.5rem]">{step.verb}</h3>
-                <p className="mt-1 text-sm font-medium text-amber">
+                <p className="mt-1 text-sm font-medium text-laranja-ambar">
                   {step.partName}: {step.label.toLowerCase()}
                 </p>
-                <p className="mt-2 text-paper/80">{step.text}</p>
+                <p className="mt-2 text-branco-fundo/80">{step.text}</p>
               </div>
             </li>
           ))}
@@ -98,7 +98,7 @@ function FullWidthBlock({ block }: { block: Extract<Block, { kind: "programs" | 
       data-torre-section=""
       id={block.id}
       aria-labelledby={titleId}
-      className={cn("layer px-(--gutter) py-24 lg:py-32", isPrograms ? "bg-paper-deep" : "bg-paper")}
+      className={cn("layer px-(--gutter) py-24 lg:py-32", isPrograms ? "bg-cinza-fundo" : "bg-branco-fundo")}
     >
       <TorreAnchor id={block.id} hidden fill={0.5} className="pointer-events-none !absolute inset-0" />
       <div className="relative mx-auto w-full max-w-(--page-max)">
@@ -112,7 +112,7 @@ function FullWidthBlock({ block }: { block: Extract<Block, { kind: "programs" | 
             </h2>
           </Reveal>
           <Reveal from="right" className="lg:col-span-5">
-            <p data-reveal-item="" className="max-w-[44ch] text-lg leading-relaxed text-ink-soft">
+            <p data-reveal-item="" className="max-w-[44ch] text-lg leading-relaxed text-cinza-texto">
               {block.text}
             </p>
             <ExternalLink data-reveal-item="" className="text-link mt-5 inline-flex" href={whatsappLink(block.cta.message)}>
@@ -125,16 +125,16 @@ function FullWidthBlock({ block }: { block: Extract<Block, { kind: "programs" | 
           <Reveal from="left" className="mt-14 lg:mt-16">
             <ul className="grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2">
               {block.programs.map((program, i) => (
-                <li key={program.name} data-reveal-item="" className="border-t-2 border-navy pt-7">
+                <li key={program.name} data-reveal-item="" className="border-t-2 border-azul-marinho pt-7">
                   <div className="flex items-baseline justify-between gap-4">
-                    <span className="text-sm font-semibold text-ink-soft">{program.mode}</span>
-                    <span aria-hidden="true" className="display text-2xl tabular-nums text-navy/40">
+                    <span className="text-sm font-semibold text-cinza-texto">{program.mode}</span>
+                    <span aria-hidden="true" className="display text-2xl tabular-nums text-azul-marinho/40">
                       0{i + 1}
                     </span>
                   </div>
                   <h3 className="display mt-3 text-[clamp(1.75rem,2.4vw,2.25rem)]">{program.name}</h3>
-                  <p className="mt-4 max-w-[46ch] text-ink-soft">{program.text}</p>
-                  <p className="mt-4 border-t border-line pt-4 text-[0.9375rem] font-medium text-ink">{program.audience}</p>
+                  <p className="mt-4 max-w-[46ch] text-cinza-texto">{program.text}</p>
+                  <p className="mt-4 border-t border-cinza-linha pt-4 text-[0.9375rem] font-medium text-preto-texto">{program.audience}</p>
                 </li>
               ))}
             </ul>
@@ -143,17 +143,17 @@ function FullWidthBlock({ block }: { block: Extract<Block, { kind: "programs" | 
           <Reveal from="left" className="mt-14 lg:mt-16">
             <ul className="grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2">
               {block.partners.map((partner) => (
-                <li key={partner.name} data-reveal-item="" className="flex items-start gap-6 border-t-2 border-navy pt-7">
+                <li key={partner.name} data-reveal-item="" className="flex items-start gap-6 border-t-2 border-azul-marinho pt-7">
                   <span
                     aria-hidden="true"
-                    className="display flex h-14 w-14 flex-none items-center justify-center border border-navy/20 text-2xl"
+                    className="display flex h-14 w-14 flex-none items-center justify-center border border-azul-marinho/20 text-2xl"
                   >
                     {partner.name.charAt(0)}
                   </span>
                   <div>
                     <h3 className="display text-[clamp(1.75rem,2.2vw,2.125rem)] leading-tight">{partner.name}</h3>
-                    {partner.role ? <p className="mt-1 text-sm font-medium text-ink-soft">{partner.role}</p> : null}
-                    {partner.bio ? <p className="mt-3 max-w-[44ch] text-[0.9375rem] leading-relaxed text-ink-soft">{partner.bio}</p> : null}
+                    {partner.role ? <p className="mt-1 text-sm font-medium text-cinza-texto">{partner.role}</p> : null}
+                    {partner.bio ? <p className="mt-3 max-w-[44ch] text-[0.9375rem] leading-relaxed text-cinza-texto">{partner.bio}</p> : null}
                     <ExternalLink className="text-link mt-4 inline-flex text-[0.9375rem]" href={partner.instagram.url}>
                       {partner.instagram.handle}
                     </ExternalLink>
@@ -171,7 +171,7 @@ function FullWidthBlock({ block }: { block: Extract<Block, { kind: "programs" | 
 /**
  * Bloco imagem/texto: a imagem (a Torre) de um lado (7 colunas, muito ar), o texto do outro (5 colunas, linha
  * curta). Programas e Sócios usam largura total (FullWidthBlock) para quebrar a repetição do molde 7/5.
- * O bloco do método entra em marinho escuro (`on-navy bg-navy`), marcando a virada em que a Torre se desmonta.
+ * O bloco do método entra em azul médio (`on-navy bg-azul-medio`), marcando a virada em que a Torre se desmonta.
  */
 export function SplitBlock({ block }: { block: Block }) {
   if (block.kind === "programs" || block.kind === "partners") {
@@ -195,7 +195,7 @@ export function SplitBlock({ block }: { block: Block }) {
       aria-labelledby={titleId}
       className={cn(
         "relative flex min-h-svh items-center px-(--gutter) py-24 lg:min-h-[120svh]",
-        isSteps && "on-navy bg-navy-mid text-paper",
+        isSteps && "on-navy bg-azul-medio text-branco-fundo",
       )}
     >
       <div className="mx-auto grid w-full max-w-(--page-max) grid-cols-1 items-center gap-y-10 lg:grid-cols-12 lg:gap-x-8">
@@ -215,7 +215,7 @@ export function SplitBlock({ block }: { block: Block }) {
           <h2 id={titleId} data-reveal-title="" className="display display-section mt-5">
             {block.title}
           </h2>
-          <p data-reveal-item="" className={cn("mt-6 max-w-[44ch] text-lg leading-relaxed", isSteps ? "text-paper/80" : "text-ink-soft")}>
+          <p data-reveal-item="" className={cn("mt-6 max-w-[44ch] text-lg leading-relaxed", isSteps ? "text-branco-fundo/80" : "text-cinza-texto")}>
             {block.text}
           </p>
           <Body block={block} />

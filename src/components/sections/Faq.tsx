@@ -25,7 +25,7 @@ export function Faq() {
   };
 
   return (
-    <section data-torre-section="" id={faq.id} aria-labelledby={titleId} className="layer border-t border-line bg-paper px-(--gutter) py-24 lg:py-32">
+    <section data-torre-section="" id={faq.id} aria-labelledby={titleId} className="layer border-t border-cinza-linha bg-branco-fundo px-(--gutter) py-24 lg:py-32">
       <TorreAnchor id={faq.id} hidden fill={0.5} className="pointer-events-none !absolute inset-0" />
       <div className="relative mx-auto grid w-full max-w-(--page-max) grid-cols-1 gap-y-12 lg:grid-cols-12 lg:gap-x-8">
         <Reveal from="left" className="lg:col-span-4">
@@ -35,7 +35,7 @@ export function Faq() {
           <h2 id={titleId} data-reveal-title="" className="display display-section mt-5">
             {faq.title}
           </h2>
-          <p data-reveal-item="" className="mt-7 text-lg leading-relaxed text-ink-soft">
+          <p data-reveal-item="" className="mt-7 text-lg leading-relaxed text-cinza-texto">
             {faq.lead}
           </p>
           <ExternalLink data-reveal-item="" className="text-link mt-6 inline-flex" href={whatsappLink(faq.cta.message)}>

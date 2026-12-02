@@ -56,7 +56,7 @@ export const nav = [
 /** Hero. Slogan e frentes: perfis públicos. Texto de apoio: rascunho da IA. */
 export const hero = {
   eyebrow: "Consultoria financeira · Sinop, MT",
-  titleLines: ["Organize,", "multiplique e", "tenha liberdade."],
+  titleLines: ["Organize, multiplique e", "tenha liberdade."],
   lead: "Estruturamos o caixa da sua empresa, organizamos as finanças da sua casa e alinhamos seus investimentos ao que você quer construir.",
   cta: {
     label: "Agendar conversa inicial",

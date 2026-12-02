@@ -32,7 +32,7 @@ const STUDIO_SIZE = 512; // em 256 a borda das luzes refletidas serrilha na laca
 
 /**
  * Estúdio fotográfico: softbox principal, filete de recorte à esquerda (os brilhos que o logo desenha),
- * contraluz, teto e o chão claro refletido (da cor do fundo da página: --color-paper).
+ * contraluz, teto e o chão claro refletido (da cor do fundo da página: --color-branco-fundo).
  */
 function studioScene() {
   const scene = new THREE.Scene();
@@ -51,7 +51,7 @@ function studioScene() {
   light(plane, 4.2, [-5, 1, 1.5], [0.7, 9, 1]); // filete de recorte à esquerda: mais largo e mais brando, para não riscar o desenho
   light(plane, 2.4, [5.5, 0, -2], [1.6, 7, 1]); // contraluz: recorta a silhueta laqueada também sobre fundos escuros
   light(disc, 2.2, [0, 8, 0], [4, 4, 1]); // teto
-  light(plane, 0.8, [0, -6, 0], [14, 14, 1], "#f6f5f9"); // chão: o fundo da página (--color-paper)
+  light(plane, 0.8, [0, -6, 0], [14, 14, 1], "#f6f5f9"); // chão: o fundo da página (--color-branco-fundo)
   const dispose = () => {
     scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh) (obj.material as THREE.Material).dispose();

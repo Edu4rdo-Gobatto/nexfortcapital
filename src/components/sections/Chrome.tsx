@@ -5,9 +5,9 @@ import { HeaderShell } from "./HeaderShell";
 import { MobileMenu } from "./MobileMenu";
 
 /**
- * Cabeçalho fixo: o nome, as seções (só em tela larga) e um caminho para conversar, sempre à mão. No topo da
- * página é transparente; depois de rolar ganha fundo e um filete de progresso (HeaderShell). No celular o
- * CTA mora no menu (não compete com o do hero) e a barra tem 56px + safe area.
+ * Cabeçalho fixo: o nome e as seções (só em tela larga), sem CTA próprio — a conversa mora no flutuante.
+ * No topo da página é transparente; depois de rolar ganha fundo e um filete de progresso (HeaderShell).
+ * A barra tem 56px + safe area.
  */
 export function Header() {
   return (
@@ -30,10 +30,7 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        {/* a mesma ação do botão do hero, com as mesmas palavras; no celular mora no menu */}
-        <ExternalLink className="button button--small hidden lg:inline-flex" href={whatsappLink(hero.cta.message)}>
-          {hero.cta.label}
-        </ExternalLink>
+        {/* sem CTA no header (S1.1): a conversa mora só no flutuante */}
         <MobileMenu />
       </div>
     </HeaderShell>
@@ -49,11 +46,11 @@ async function CopyrightYear() {
 /** Rodapé marinho, sem emenda com o contato (um fio os separa), com o que um rodapé de verdade tem: quem é, as frentes, as seções, o contato e os avisos. */
 export function Footer() {
   return (
-    <footer className="layer on-navy bg-navy px-(--gutter) pb-10 text-paper">
-      <div className="mx-auto grid w-full max-w-(--page-max) grid-cols-2 gap-x-8 gap-y-12 border-t border-paper/15 pt-14 lg:grid-cols-12">
+    <footer className="layer on-navy bg-azul-marinho px-(--gutter) pb-10 text-branco-fundo">
+      <div className="mx-auto grid w-full max-w-(--page-max) grid-cols-2 gap-x-8 gap-y-12 border-t border-branco-fundo/15 pt-14 lg:grid-cols-12">
         <div className="col-span-2 lg:col-span-4">
           <Wordmark className="h-4 w-auto" title={company.name} />
-          <p className="mt-5 max-w-[34ch] text-paper/75">{footer.about}</p>
+          <p className="mt-5 max-w-[34ch] text-branco-fundo/75">{footer.about}</p>
         </div>
 
         <nav aria-label={footer.columns.services} className="lg:col-span-3 lg:col-start-6">
@@ -95,7 +92,7 @@ export function Footer() {
                 {company.instagram.handle}
               </ExternalLink>
             </li>
-            <li className="text-paper/75">
+            <li className="text-branco-fundo/75">
               {company.address.street}
               <br />
               {company.address.city}
@@ -104,7 +101,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-14 flex w-full max-w-(--page-max) flex-col gap-3 border-t border-paper/15 pt-6 text-sm text-paper/65 lg:flex-row lg:justify-between">
+      <div className="mx-auto mt-14 flex w-full max-w-(--page-max) flex-col gap-3 border-t border-branco-fundo/15 pt-6 text-sm text-branco-fundo/65 lg:flex-row lg:justify-between">
         <p>
           © <CopyrightYear /> {company.legalName}
         </p>

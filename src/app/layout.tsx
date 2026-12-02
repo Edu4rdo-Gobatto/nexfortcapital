@@ -16,7 +16,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#2d3880", // --color-navy-mid (Hero)
+  themeColor: "#2245A7", // --color-azul-royal (Hero)
 };
 
 /**
