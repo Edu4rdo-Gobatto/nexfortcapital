@@ -1,8 +1,8 @@
 # Memória e decisões do projeto: Nexfort Capital
 
-Última atualização: 14/11/2026.
+Última atualização: 02/12/2026.
 
-> **Estado atual: limpeza visual de 15/11/2026 (seção 3.4), sobre "A Torre é o método" (14/11/2026, seção 3.2) e a Fase 3 (09/11/2026).** A direção é **"Uma volta na Torre"** (seção 3), com a Torre do logo em 3D. A página tem o hero, a faixa do slogan, as frases de quem procura ajuda, seis blocos imagem/texto, o diagnóstico de 1 minuto, as dúvidas, a assinatura e o contato, com cor de verdade (seção 3.3). No bloco do método a Torre se desmonta em base, corpo e coroa (as três etapas do slogan) e o diagnóstico diz ao visitante em qual ele está. As mudanças de 14/11 estão no working tree, sem commit. Falta o acabamento (Lighthouse, Android real), a revisão do movimento pelo autor (`/review-animations`) e o material real da Nexfort.
+> **Estado atual: padronização de cores em português + hero em azul-royal (02/12/2026, seção 3.5, commit `96d7fb7`, QA pendente), sobre a limpeza visual de 15/11/2026 (seção 3.4).** A direção é **"Uma volta na Torre"** (seção 3), com a Torre do logo em 3D. A página tem o hero, a faixa do slogan, as frases de quem procura ajuda, seis blocos imagem/texto, o diagnóstico de 1 minuto, as dúvidas, a assinatura e o contato, com cor de verdade (seção 3.3). No bloco do método a Torre se desmonta em base, corpo e coroa (as três etapas do slogan) e o diagnóstico diz ao visitante em qual ele está. As mudanças de 14/11 estão no working tree, sem commit. Falta o acabamento (Lighthouse, Android real), a revisão do movimento pelo autor (`/review-animations`) e o material real da Nexfort.
 
 > **DESCARTADO: a animação do touro e do urso se chocando.** A abertura em rolagem (`BrandPrologue`), em que os dois animais correm, colidem, explodem em luz e formam a Torre, **não será mais usada**. Não a recrie, não a adapte e não a sugira de novo, nem como variação.
 
@@ -217,6 +217,17 @@ O autor viu a página no ar (Vercel) e achou **"muito feia"**: cards demais ("ca
 **Medido (build de produção, 15/11/2026, `capturas.mjs`).** Torre inteira e fora do texto em todos os descansos do desktop, inclusive nos Sócios. `tsc`, `eslint --max-warnings=0` e `next build` passam. Celular, revelação, reservas e orçamento de desenho ainda não foram rodados depois da limpeza.
 
 **Ainda por fazer:** fotos reais dos sócios; conferir no celular (Torre presa à âncora) depois da limpeza.
+
+### 3.5 Padronização de cores em português + hero em azul-royal (02/12/2026, commit `96d7fb7`)
+
+Refactor vindo de outra IA, incluindo a S1/S1.1 (hero sem CTAs, título em 2 linhas, Torre −15%, flutuante WhatsApp à esquerda, header sem CTA). O que mudou além do rename:
+
+- Tokens em português no `@theme` de `globals.css`: `azul-marinho #0C035B`, `azul-medio #2D3880`, `azul-royal #2245A7`, `azul-claro #48B2DC`, `laranja-ambar #FBAE14`, `laranja-ambar-hover #FFC247`, `laranja-forte #EF420D`, `branco-fundo #F6F5F9`, `cinza-fundo #EBE9F2`, `preto-texto #14122B`, `cinza-texto #4D4B63`, `cinza-linha`. Zero `var(--color-*)` e zero utilitárias antigas em `src/`; `tsc` e `lint` passam. Convenção: usar os nomes em português, nunca `var(--color-*)` nem inglês.
+- **Troca de valor junto do rename (pendente de decisão):** hero `bg-navy-mid #2D3880` → `bg-azul-royal #2245A7`, com `themeColor` junto (`layout.tsx:19`). O teste anterior (`abismo #0F3D4D`) foi descartado sem registro. Medido em 02/12: `branco-fundo × royal` 7,81:1; `laranja-ambar × royal` 4,51:1 (AA por 0,01, frágil); `laranja-forte × branco-fundo` 3,55:1 (flutuante 56px OK para UI); `azul-claro × branco-fundo` 2,23:1 (céu nunca como texto claro; hoje só em foco).
+- `globals.css` de 935 para 738 linhas: saíram comentários longos (OKLCH, contrastes, regras de uso), a regra morta `.sticky-cta` e todas as chamadas `var(--color-*)`. `.on-navy`, `TORRE_NAVY`, miolo/marks/icon.svg intactos.
+- Quebra de QA conhecida: `StickyCta.tsx` agora é `a.whatsapp-float` sem `data-sticky-cta`, mas `design/qa/mobile-390.mjs:101-110` ainda procura `[data-sticky-cta]`. Atualizar seletor antes de rodar o QA.
+
+**Ainda por fazer (3.5):** decidir o `#2245A7` (manter ou voltar a `#2D3880`), registrar contrastes, atualizar o roteiro QA, rodar capturas 1440/390 + revelação + reservas + Lighthouse/Android. Veredito QA em `96d7fb7_review.md` (workspace do agente QA): APROVADO não.
 ### O logo (matéria-prima)
 - Torre de xadrez **azul-marinho**, chapada, com ameias no topo e base larga.
 - No miolo da Torre, as silhuetas de um **urso e um touro** em degradê **amarelo → laranja → vermelho**.
@@ -314,6 +325,7 @@ Coletados de perfis públicos para a versão anterior. Use só como demonstraç�
 | 10 | 14/11/2026 | **Cor e conteúdo de site real** (seção 3.3): o autor achou que ainda não havia "nada de mais". Entraram os nichos coloridos, a faixa do slogan, as fichas de situações, as dúvidas, o contato em âmbar, o rodapé completo e o cabeçalho fixo. Sem commit. |
 | 9 | 14/11/2026 | **"A Torre é o método"** (seção 3.2): o autor achou a página crua e pediu um diferencial. A Torre se desmonta nas três etapas, entra o diagnóstico de 1 minuto com envio pelo WhatsApp, e o desenho passa a ler (22°). Sem commit. |
 | 11 | 15/11/2026 | **Limpeza visual** (seção 3.4): o autor achou a página feia e com cara de IA. Saíram a faixa de palavras, as seis fichas, os arcos atrás da Torre, as pílulas, os caixotes de iniciais e a faixa âmbar do contato. Sem commit. |
+| 12 | 02/12/2026 | **Padronização PT + hero royal** (seção 3.5, commit `96d7fb7`): tokens em português, `globals.css` 935→738 linhas, hero `bg-azul-royal #2245A7`, S1/S1.1 incluídas. QA pendente (roteiro `mobile-390.mjs` quebrado, decisão do royal pendente). |
 
 ---
 
